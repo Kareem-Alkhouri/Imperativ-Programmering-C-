@@ -1,5 +1,5 @@
  I denna uppgift ska vi erhålla ett heltal kallat M.
- om vi låter i <-- 1.
+ om vi låter i = 1.
  Detta ska vi iterera när i <= M.
  skriv ut i.
- om vi även låter i <-- i+1
+ om vi även låter i = i+1
