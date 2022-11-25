@@ -1,0 +1,10 @@
+1. ja jag har läst dokumentet om stil
+2. 30000000000 gånger för min j som jag har i min for loop, jag adderar även +1 till min variabel
+3. jag får 6 decimalers noggranhet på radien, när den är lika med 1 eller 2.
+4. När arean minskar med ett väldigt litet tal så stannar loopen och sparar in det värdet, det är tillräckligt så länge man inte vill ha exakta värden.
+
+
+
+
+
+
