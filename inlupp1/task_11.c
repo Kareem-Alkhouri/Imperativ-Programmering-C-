@@ -11,7 +11,7 @@ int main()
 	float x;
 	float y;
 	float i = 0;
-	float r = 1;
+	float r = 2;
 	double area = 0;
 	double b = 0;
 	double square = (2*2)*(r*r);
