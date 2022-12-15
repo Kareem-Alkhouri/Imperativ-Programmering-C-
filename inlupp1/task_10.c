@@ -12,7 +12,7 @@ int main()
 
     scanf("%d %d %d", &nummer1, &nummer2, &nummer3);
 
-    printf("nummer1 är %d\tnummer2 är %d\tnummer3 är %d\n", nummer1, nummer2, nummer3);
+    printf("nummer1 är %d\nummer2 är %d\nummer3 är %d\n", nummer1, nummer2, nummer3);
 
     if (nummer1 > nummer2)
 
