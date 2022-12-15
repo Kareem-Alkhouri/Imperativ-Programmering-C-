@@ -6,7 +6,6 @@ int main()
 	int timmar;
 	int minuter;
 	
-	printf("timmar och minuter?");
 	scanf( "%d %d", &timmar, &minuter);
 	
 	for (int hours=0; hours<timmar+1; ++hours) // timmar börjar på 0 och det adderas till timmar
@@ -18,7 +17,7 @@ int main()
 				break;
 			}	
 			printf("%02d:%02d\n", hours, minutes);
-x			
+			
 		}	
 	}	
 		
