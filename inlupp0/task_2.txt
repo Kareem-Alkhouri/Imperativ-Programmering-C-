@@ -1,4 +1,4 @@
-Även i denna uppgift ska vi motta ett heltal definierat M.
+ Även i denna uppgift ska vi motta ett heltal definierat M.
 Ifall M > 1 då ska vi hoppa till steg/line 4.
 såvida M < 0 då ska heltalet M multipliceras med 1.
 while i <= M.
