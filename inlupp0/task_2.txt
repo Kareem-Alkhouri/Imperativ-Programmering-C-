@@ -1,6 +1,16 @@
- Även i denna uppgift ska vi motta ett heltal definierat M.
-Ifall M > 1 då ska vi hoppa till steg/line 4.
-såvida M < 0 då ska heltalet M multipliceras med 1.
-while i <= M.
-skriv ut i.
-Vi låter även i= i-1. 
+Även i denna uppgift ska vi motta ett heltal definierat som M
+
+i = 1
+
+Om M > 1 
+
+    Så länge M är större eller lika med i
+    skriv ut i 
+    då ökar vi värdet på i med 1
+
+Annars om M < 1 
+    så länge M är mindre än eller lika med i
+    skriv ut i 
+    vi minskar värdet på i med 1
+
+Avluta
