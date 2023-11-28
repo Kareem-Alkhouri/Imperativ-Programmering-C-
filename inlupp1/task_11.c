@@ -29,7 +29,7 @@ int main()
             inside_dots++; // Adds tp the count of dots inside the circle
         }
         i++;
-        estimated_area = 4.0 * inside_dots / i; // estimated area
+        estimated_area = 4.0 * inside_dots * (radius * radius) / i; // estimated area
         actual_area = PI * radius * radius; // Actual area
 
         if (fabs(estimated_area - actual_area) < epsilon)
