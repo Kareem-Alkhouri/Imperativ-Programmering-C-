@@ -15,7 +15,7 @@ int main()
     int inside_dots = 0; // Declare variable to store number of dots inside circle
 
     srand(time(NULL)); // Seed random number generator with current time
-    double epsilon = 0.0001; // epsilon for stopping critreia
+   double epsilon = 0.0001; // epsilon for stopping critreia
     double estimated_area, actual_area;
 
     int i = 0;
@@ -32,11 +32,10 @@ int main()
         estimated_area = 4.0 * inside_dots * (radius * radius) / i; // estimated area
         actual_area = PI * radius * radius; // Actual area
 
-        if (fabs(estimated_area - actual_area) < epsilon)
+        if (fabs(estimated_area - actual_area) < epsilon  || i >= number_of_dots)
         {
             printf("Estimated Area: %f\n", estimated_area);
             printf("Area: %f\n", actual_area);
-            printf("Number of iterations: %d\n", i);
             break; // Break out of the loop if the criterion is met 
         }
     }
