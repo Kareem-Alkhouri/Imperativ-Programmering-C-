@@ -1,0 +1,10 @@
+Fråga 1: Jag använde inte 'const' eftersom jag använde mig av strtod som inte deklareras med 'const' för parmaterar den tar in.
+
+Fråga 2: Programmet kommer att krascha vid rad 19 eller 20 eftersom det finns för lite argument, då kommer programmet försöka ändra mitt argv som pekar till dataminnet, och det resulterar i en så kallad core dump (segmentation fault), eftersom det är 3 argument blir det fel vid argv[4], argv[5] och argv[6] p.g.a ogiltigt minnesområde.
+
+Fråga 3: string_copy anropas och då kopieras innehållet i Y till X, men X har bara plats för 2 tecken, därmed är det endast de första två tecknen "AB" som kopieras till X och de andra tecknen i Y är ej inkluderade.
+
+detta gör att noll tecknet ('\0') läggs till som string_copy till slutet av X på det tredje elementets plats i X, värdet på X[2] skrivs över och därmed ändras värdet på Y när det lagras på samma minnesplats som X[2].
+Alltså skrivs nolltecknet över till det tredje elementet i Y.
+
+Fråga 4: funktionen image_thrash_by_value gör en kopia av image och det tar upp mer minne än den andra funktionen som är image_thrash_by_pointer där bara en pekare är insickad till bilden, alltså tar image_thrash_by_pointer mindre minne varje gång den körs och därmed körs den även längst.
