@@ -3,41 +3,43 @@
 #include <time.h> 
 #include <math.h> 
 
-#define PI 3.1415926535 // Define PI constant
+#define PI 3.1415926535 
 
 int main() 
 {
-    int radius; // Declare variable to store radius of circle
+    int radius;
     printf("radius: "); 
     scanf("%d", &radius); 
 
-    int number_of_dots = 1000000; // Declare variable to store number of dots to be shot
-    int inside_dots = 0; // Declare variable to store number of dots inside circle
+    int number_of_dots = 1000000; 
+    int inside_dots = 0; 
 
-    srand(time(NULL)); // Seed random number generator with current time
-   double epsilon = 0.0001; // epsilon for stopping critreia
-    double estimated_area, actual_area;
+    srand(time(NULL)); 
+    double epsilon = 0.0001;
+    double estimated_area, prev_estimated_area, actual_area;
 
     int i = 0;
     while (1)
     {
-        double x = (double)rand() / RAND_MAX; // Generate random number 0-1 x-coordinate
-        double y = (double)rand()/ RAND_MAX; // Generate random number 0-1 y-coordinate
-        double distance_squared = x * x + y * y; // Calculate squared distance from origin
+        double x = (double)rand() / RAND_MAX; 
+        double y = (double)rand() / RAND_MAX; 
+        double distance_squared = x * x + y * y; 
         if (distance_squared <= 1)
         {
-            inside_dots++; // Adds tp the count of dots inside the circle
+            inside_dots++; 
         }
         i++;
-        estimated_area = 4.0 * inside_dots * (radius * radius) / i; // estimated area
-        actual_area = PI * radius * radius; // Actual area
+        estimated_area = 4.0 * inside_dots * (radius * radius)
+        actual_area = PI * radius * radius; 
 
-        if (fabs(estimated_area - actual_area) < epsilon  || i >= number_of_dots)
+        if (i > 1 && fabs(estimated_area - prev_estimated_area) < epsilon)
         {
             printf("Estimated Area: %f\n", estimated_area);
             printf("Area: %f\n", actual_area);
-            break; // Break out of the loop if the criterion is met 
+            break;
         }
+        
+        prev_estimated_area = estimated_area;
     }
     return 0;
 }
