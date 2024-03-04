@@ -8,3 +8,7 @@ detta gör att noll tecknet ('\0') läggs till som string_copy till slutet av X 
 Alltså skrivs nolltecknet över till det tredje elementet i Y.
 
 Fråga 4: funktionen image_thrash_by_value gör en kopia av image och det tar upp mer minne än den andra funktionen som är image_thrash_by_pointer där bara en pekare är insickad till bilden, alltså tar image_thrash_by_pointer mindre minne varje gång den körs och därmed körs den även längst.
+
+fråga 5: talet -126  kan ej itereras som en unsingned char i C språket eftersom att unsigned char kan bara anta positiva värden mellan 0 och 255.
+
+Fråga 6: talet 130 kan ej itereras som en signed char i språket C eftersom att signed char kan endast anta värden mellan -128 och 127
