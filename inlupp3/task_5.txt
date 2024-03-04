@@ -1,0 +1,3 @@
+I task 5 har kag ändrat om mina funktioner som ska passa in i den nya structen som består av en array för stacken.
+även lagt in funktionen is_empty som används i pop funktioen för att sluta dra ut element när arrayn är tom.
+detta för att koden ska funka och inte fortsätta poppa ut element som inte finns i koden.
