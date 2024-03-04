@@ -1,0 +1,3 @@
+Denna kod tar emot argument från kommandoraden, konverterar dem till flyttalsvärden och placerar dem i en dubbelstack. 
+Sedan plockar den värden från stacken och skriver ut dem med två decimalers precision tills stacken är tom. 
+Slutligen returnerar programmet 0 för att indikera att det har avslutats utan problem.
