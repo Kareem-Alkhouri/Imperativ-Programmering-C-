@@ -1,0 +1,5 @@
+Denna kod skapar en enkel länkad lista i C. 
+Den definierar strukturer för noder och länkade listor. 
+Sedan har den funktioner för att skapa en nod, infoga en nod i början av listan och för att visa innehållet i listan. 
+I huvudfunktionen skapas en tom länkad lista och sedan läggs värden från kommandoraden till listan, varje värde infogas i början av listan. 
+Till sist visas innehållet i listan.
