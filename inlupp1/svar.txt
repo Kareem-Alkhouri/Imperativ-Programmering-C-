@@ -1,6 +1,6 @@
 1. ja jag har läst dokumentet om stil
 
-2. 30000000000 gånger för min j som jag har i min for loop, jag adderar även +1 till min variabel
+2. Koden behöver iterera 9,99 * 10^9 för att ungefär få rätt värde på både r = 1 och r = 2.
 
 3. Koden skriver ut 6 decimaler, och jag får 0 decimalers noggrannhet.
 
