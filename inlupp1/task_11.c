@@ -10,8 +10,7 @@ int main()
     int radius;
     printf("radius: "); 
     scanf("%d", &radius); 
-
-    int number_of_dots = 1000000; 
+ 
     int inside_dots = 0; 
 
     srand(time(NULL)); 
