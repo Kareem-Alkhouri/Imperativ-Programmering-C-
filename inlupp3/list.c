@@ -4,7 +4,7 @@
 
 int push_front(int_list *list, int data);
 {
-    node *new_node = malloc(sizeof(node));
+    node_t *new_node = malloc(sizeof(node_t));
     if (new_node == NULL)
     {
         return 0;
@@ -18,7 +18,7 @@ int push_front(int_list *list, int data);
 
 int add_after(int_list *list, int data);
 {
-    node *new_node = malloc(sizeof(node));
+    node_t *new_node = malloc(sizeof(node_t));
     if (new_node == NULL)
     {
         return 0;
@@ -33,7 +33,7 @@ int add_after(int_list *list, int data);
         return 1;
     }
     
-    node *last_node = list->head;
+    node_t *last_node = list->head;
     while (last_node->next != NULL)
     {
         last_node = last_node->next;
