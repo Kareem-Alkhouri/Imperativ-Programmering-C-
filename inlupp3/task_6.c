@@ -13,7 +13,7 @@ struct double_stack_struct
 double_stack* create_stack()
 {
     double_stack* stack = malloc(sizeof(double_stack));
-    stack->head = NULL;
+    stack->head = -1;
     return stack;
 }
 
