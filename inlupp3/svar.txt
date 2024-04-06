@@ -1,4 +1,4 @@
-fråga1 : Programmet kommer att stoppa när det blir stack overflow eftersom koden kan inte allocate memory
+fråga1 : For loopen kommer att köras fram till "argc",stacken kommer inte uppdateras eftersom det inte läggs till fler element i stacken, detta sker på grund av stack overflow.
 
 fråga 2: Där vi använder oss av linked list i koden kan man alltid allocate memory efttersom det alltid finns utrymme.
 där jag använder mig av fält finns begränsing på antal element som lagras i stack, så där finns inte alltid utrymmet till att allocate memory.
