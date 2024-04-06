@@ -39,7 +39,7 @@ InputToken processInput(const char *input) {
 }
 
 int main() {
-    double_stack* stack = create_stack();                                                                                                                        
+    double_stack_struct* stack = create_stack();                                                                                                                        
 
     char input[MAX_INPUT_SIZE];
 
@@ -52,8 +52,8 @@ int main() {
             if (stack->size < 2) {
                 printf("Error: Not enough operands\n");
             } else {
-                double operand2 = popValue(stack);
-                double operand1 = popValue(stack);
+                double operand2 = pop(stack);
+                double operand1 = pop(stack);
                 double result = 0.0;
 
                 switch (token.operator) {
