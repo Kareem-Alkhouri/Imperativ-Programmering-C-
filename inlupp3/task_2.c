@@ -52,7 +52,7 @@ int main(int argc, char **argv) {
 
     for (int i = 1; i < argc; i++) {
         int value = atoi(argv[i]);
-        insertLast(&myList, value);
+        add_after(&myList, value);
     }
 
     printLinkedList(&myList);
