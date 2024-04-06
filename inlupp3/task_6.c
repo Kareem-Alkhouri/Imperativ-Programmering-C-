@@ -4,88 +4,101 @@
 
 #define MAX_INPUT_SIZE 100
 
-typedef enum {
-    OPERAND,
-    OPERATOR,
-    UNKNOWN
-} InputType;
+struct double_stack_struct
+{
+    double val[MAX_INPUT_SIZE]
+    int head;
+};
 
-typedef struct {
-    InputType type;
-    double value;
-    char operator;
-} InputToken;
-
-InputType classifyInput(const char *input) {
-    if ((input[0] >= '0' && input[0] <= '9') || (input[0] == '-' && input[1] >= '0' && input[1] <= '9')) {
-        return OPERAND;
-    } else if (input[0] == '+' || input[0] == '-' || input[0] == '*' || input[0] == '/') {
-        return OPERATOR;
-    }
-    return UNKNOWN;
+double_stack* create_stack()
+{
+    double_stack* stack = malloc(sizeof(double_stack));
+    stack->head = NULL;
+    return stack;
 }
 
-InputToken processInput(const char *input) {
-    InputToken token;
-    token.type = classifyInput(input);
-    
-    if (token.type == OPERAND) {
-        token.value = atof(input);
-    } else if (token.type == OPERATOR) {
-        token.operator = input[0];
-    }
-    
-    return token;
+double is_empty(double_stack* stack)
+{
+    return stack->head == NULL;
 }
 
+double pop(double_stack* stack, double* result)
+{
+    if (is_empty(stack)) 
+    {
+        return -1.0; // (empty stack)
+    }
 
-int main() {
+    *result = stack->head->val;
+    struct Node* old_head = stack->head;
+    stack->head = old_head->next;
+    free(old_head);
+    return 1.0; 
+}
+
+double push(double_stack* stack, double value)
+{
+    struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
+    if (new_node == NULL) 
+    {
+        return 0.0; 
+    }
+    
+    new_node->val = value;
+    new_node->next = stack->head;
+    stack->head = new_node;
+    return 1.0; 
+}
+
+int main() 
+{
     double_stack* stack = create_stack();
-                                              
-    char input[MAX_INPUT_SIZE];
+    
+    char input[100];
+    
+    while (scanf("%s", input) >= 1) 
+    {
+        char *ptr = input;
+        double num = strtod(input, &ptr);
 
-    while (scanf("%s", input) >= 1) {
-        InputToken token = processInput(input);
 
-        if (token.type == OPERAND) {
-            push(stack, token.value);
-        } else if (token.type == OPERATOR) {
-            if (!is_empty(stack)) {
-                double operand2, operand1;
-                double result = 0.0;
-
-                if (pop(stack, &operand2) != -1.0 && pop(stack, &operand1) != -1.0) {
-                    switch (token.operator) {
-                        case '+':
-                            result = operand1 + operand2;
-                            break;
-                        case '-':
-                            result = operand1 - operand2;
-                            break;
-                        case '*':
-                            result = operand1 * operand2;
-                            break;
-                        case '/':
-                            if (operand2 != 0) {
-                                result = operand1 / operand2;
-                            } else {
-                                printf("Error: Division by zero\n");
-                                continue;
-                            }
-                            break;
-                    }
-
-                    push(stack, result);
-                    printf("= %.10f\n", result);
-                } else {
-                    printf("Error: Not enough operands\n");
+        if (*ptr == '\0')
+        {
+            push(stack, num);
+        }
+        else if (*input == '+' || *input == '-' || *input == '*' || *input == '/')
+        {
+            if (stack->head < 1) 
+            {
+                printf("Too little input\n");
+            } else 
+            {
+                double operator_2 = pop(stack, &operator_2);
+                double operator_1 = pop(stack, &operator_1);
+                double result = 0.0000000000;
+                switch (*input) 
+                {
+                    case '+':
+                        result = operator_1 + operator_2;
+                        break;
+                    case '-':
+                        result = operator_1 - operator_2;
+                        break;
+                    case '*':
+                        result = operator_1 * operator_2;
+                        break;
+                    case '/':
+                        result = operator_1 / operator_2;
+                        break;
                 }
-            } else {
-                printf("Error: Not enough operands\n");
+                push(stack, result);
+                printf("= %.10f\n", result);
             }
-        } else {
-            printf("Error: Unknown input: %s\n", input);
+        } else 
+        {
+            printf("Unknown: %s", input);
         }
     }
     return 0;
 }
+
