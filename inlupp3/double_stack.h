@@ -1,11 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
- typedef struct double_stack_struct double_stack;
+typedef struct double_stack_struct double_stack;
 
- typedef struct Node;
-
-struct double_stack_struct;
+typedef struct Node;
 
 double_stack* create_stack();
 
