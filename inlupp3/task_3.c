@@ -5,15 +5,16 @@
 int main(int argc, char **argv) 
 {
     int_list myList;
-    initializeList(&myList);
+    myList.head = NULL;
+    myList.size = 0;
 
     for (int i = 1; i < argc; i++) 
     {
         int value = atoi(argv[i]);
-        insertAtEnd(&myList, value);
+        add_after(&myList, value);
     }
 
-    displayList(&myList);
+    print_list(&myList);
 
     return 0;
 }
