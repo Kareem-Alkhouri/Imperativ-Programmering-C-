@@ -7,7 +7,7 @@ struct Node
     struct Node* next;
 };
 
-struct double_stack
+struct double_stack_struct
 {
     struct Node* head;
 };
