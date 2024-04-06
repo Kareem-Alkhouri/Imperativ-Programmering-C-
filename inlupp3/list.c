@@ -53,7 +53,7 @@ void print_list(int_list *list)
         printf("%d", node->data);
         node = node->next;
     }
-    print("\n");
+    printf("\n");
     
 }
 
