@@ -50,7 +50,7 @@ double pop(double_stack* stack, double* result)
         return -1.0; // (empty stack)
     }
 
-    *result = stack->head->data;
+    *result = stack->head->val;
     struct Node* old_head = stack->head;
     stack->head = old_head->next;
     free(old_head);
@@ -65,7 +65,7 @@ double push(double_stack* stack, double value)
         return 0.0; 
     }
     
-    new_node->data = value;
+    new_node->val = value;
     new_node->next = stack->head;
     stack->head = new_node;
     return 1.0; 
