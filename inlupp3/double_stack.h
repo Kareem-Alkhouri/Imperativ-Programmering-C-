@@ -3,7 +3,7 @@
 
 typedef struct double_stack_struct double_stack;
 
-typedef struct node;
+typedef struct Node;
 
 struct double_stack_struct;
 
