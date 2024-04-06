@@ -22,7 +22,7 @@ Node* createNode(int value) {
     return node;
 }
 
-void insertLast(LinkedList *list, int value) {
+void add_after(LinkedList *list, int value) {
     Node *newNode = createNode(value);
     if (list->head == NULL) {
         list->head = newNode;
