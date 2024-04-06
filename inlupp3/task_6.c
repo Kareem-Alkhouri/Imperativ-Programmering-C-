@@ -31,7 +31,7 @@ double pop(double_stack* stack, double* result)
 
     *result = stack->val[stack->head];
     stack->head--;
-    return 1.0; 
+    return *result; 
 }
 
 double push(double_stack* stack, double value)
