@@ -45,7 +45,7 @@ int add_after(int_list *list, int data);
 }
 
 // printa ut noderna i listan
-void printNode(Node *node);
+void print_list(int_list *list);
 {
     Node *node_1 = list->head;
     while (node_1 != NULL)
@@ -55,3 +55,5 @@ void printNode(Node *node);
     }
     
 }
+
+
