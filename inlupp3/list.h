@@ -4,15 +4,15 @@
 typedef struct node {
   int data;
   struct node *next;
-} node_t;
+} Node;
 
 typedef struct list {
-  node_t *head;
+  Node *head;
   int size;
 } int_list;
 
 int push_front(int_list *list, int data);
 
-void printNode(node_t *node);
+void printNode(Node *node);
 
 int add_after(int_list *list, int data);
