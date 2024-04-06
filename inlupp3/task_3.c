@@ -4,7 +4,7 @@
 
 int main(int argc, char **argv) 
 {
-    LinkedList myList;
+    int_list myList;
     initializeList(&myList);
 
     for (int i = 1; i < argc; i++) 
