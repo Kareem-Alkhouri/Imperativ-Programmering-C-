@@ -6,7 +6,7 @@ int main(int argc, char* argv[])
 {
     double_stack* stack = create_stack();
 
-    for (int i = argc - 1; i > 0; i--)
+    for (int i = 1; i < argc; i++)
     {
         double inputValue = atof(argv[i]);
         push(stack, inputValue);
@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
     double poppedValue;
     while (pop(stack, &poppedValue) > 0)
     {
-        printf("Result: %.2f\n", poppedValue);
+        printf("%.2f\n", poppedValue);
     }
     return 0;
 }
