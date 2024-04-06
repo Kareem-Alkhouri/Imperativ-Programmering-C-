@@ -6,7 +6,7 @@
 
 struct double_stack_struct
 {
-    double val[MAX_INPUT_SIZE]
+    double val[MAX_INPUT_SIZE];
     int head;
 };
 
