@@ -38,50 +38,10 @@ InputToken processInput(const char *input) {
     return token;
 }
 
-double is_empty(double_stack* stack)
-{
-    return stack->head == NULL;
-}
-
-double pop(double_stack* stack, double* result)
-{
-    if (is_empty(stack)) 
-    {
-        return -1.0; // (empty stack)
-    }
-
-    *result = stack->head->val;
-    struct Node* old_head = stack->head;
-    stack->head = old_head->next;
-    free(old_head);
-    return 1.0; 
-}
-
-double push(double_stack* stack, double value)
-{
-    struct Node* new_node = malloc(sizeof(struct Node));
-    if (new_node == NULL) 
-    {
-        return 0.0; 
-    }
-    
-    new_node->val = value;
-    new_node->next = stack->head;
-    stack->head = new_node;
-    return 1.0; 
-}
-
-double_stack* create_stack()
-{
-    double_stack* stack = malloc(sizeof(double_stack));
-    stack->head = NULL;
-    return stack;
-}
-
 
 int main() {
     double_stack* stack = create_stack();
-                                                                                                                        
+                                              
     char input[MAX_INPUT_SIZE];
 
     while (scanf("%s", input) >= 1) {
