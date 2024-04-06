@@ -9,11 +9,11 @@ int main(int argc, char* argv[])
     for (int i = argc - 1; i > 0; i--)
     {
         double inputValue = atof(argv[i]);
-        pushValue(stack, inputValue);
+        push(stack, inputValue);
     }
 
     double poppedValue;
-    while (popValue(stack, &poppedValue) > 0)
+    while (pop(stack, &poppedValue) > 0)
     {
         printf("Result: %.2f\n", poppedValue);
     }
