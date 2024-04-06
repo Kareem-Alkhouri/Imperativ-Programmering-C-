@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "list.h"
 
-int push_front(int_list *list, int data);
+int push_front(int_list *list, int data)
 {
     Node *new_node = malloc(sizeof(Node));
     if (new_node == NULL)
@@ -16,7 +16,7 @@ int push_front(int_list *list, int data);
     return 1;
 }
 
-int add_after(int_list *list, int data);
+int add_after(int_list *list, int data)
 {
     Node *new_node = malloc(sizeof(Node));
     if (new_node == NULL)
@@ -45,7 +45,7 @@ int add_after(int_list *list, int data);
 }
 
 // printa ut noderna i listan
-void print_list(int_list *list);
+void print_list(int_list *list)
 {
     Node *node = list->head;
     while (node != NULL)
