@@ -50,7 +50,7 @@ double pop(double_stack* stack, double* result)
         return -1.0; // (empty stack)
     }
 
-    *result = stack->head->val;
+    *result = stack->head->data;
     struct Node* old_head = stack->head;
     stack->head = old_head->next;
     free(old_head);
@@ -59,13 +59,13 @@ double pop(double_stack* stack, double* result)
 
 double push(double_stack* stack, double value)
 {
-    struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
+    struct Node* new_node = malloc(sizeof(struct Node));
     if (new_node == NULL) 
     {
         return 0.0; 
     }
     
-    new_node->val = value;
+    new_node->data = value;
     new_node->next = stack->head;
     stack->head = new_node;
     return 1.0; 
@@ -90,35 +90,38 @@ int main() {
         if (token.type == OPERAND) {
             push(stack, token.value);
         } else if (token.type == OPERATOR) {
-            if (stack->head < 2) {
-                printf("Error: Not enough operands\n");
-            } else {
-                double operand2 = pop(stack);
-                double operand1 = pop(stack);
+            if (!is_empty(stack)) {
+                double operand2, operand1;
                 double result = 0.0;
 
-                switch (token.operator) {
-                    case '+':
-                        result = operand1 + operand2;
-                        break;
-                    case '-':
-                        result = operand1 - operand2;
-                        break;
-                    case '*':
-                        result = operand1 * operand2;
-                        break;
-                    case '/':
-                        if (operand2 != 0) {
-                            result = operand1 / operand2;
-                        } else {
-                            printf("Error: Division by zero\n");
-                            continue;
-                        }
-                        break;
-                }
+                if (pop(stack, &operand2) != -1.0 && pop(stack, &operand1) != -1.0) {
+                    switch (token.operator) {
+                        case '+':
+                            result = operand1 + operand2;
+                            break;
+                        case '-':
+                            result = operand1 - operand2;
+                            break;
+                        case '*':
+                            result = operand1 * operand2;
+                            break;
+                        case '/':
+                            if (operand2 != 0) {
+                                result = operand1 / operand2;
+                            } else {
+                                printf("Error: Division by zero\n");
+                                continue;
+                            }
+                            break;
+                    }
 
-                push(stack, result);
-                printf("= %.10f\n", result);
+                    push(stack, result);
+                    printf("= %.10f\n", result);
+                } else {
+                    printf("Error: Not enough operands\n");
+                }
+            } else {
+                printf("Error: Not enough operands\n");
             }
         } else {
             printf("Error: Unknown input: %s\n", input);
