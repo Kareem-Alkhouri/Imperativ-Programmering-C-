@@ -47,8 +47,8 @@ int add_after(int_list *list, int data);
 // printa ut noderna i listan
 void print_list(int_list *list);
 {
-    Node *node_1 = list->head;
-    while (node_1 != NULL)
+    Node *node = list->head;
+    while (node != NULL)
     {
         printf("%d", node->data);
         node = node->next;
