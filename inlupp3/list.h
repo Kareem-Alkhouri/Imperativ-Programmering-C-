@@ -11,8 +11,8 @@ typedef struct list {
   int size;
 } int_list;
 
-int push_front(int_list *list, int data);
+double push_front(int_list *list, int data);
 
-int add_after(int_list *list, int data);
+double add_after(int_list *list, int data);
 
 void print_list(int_list *list);
