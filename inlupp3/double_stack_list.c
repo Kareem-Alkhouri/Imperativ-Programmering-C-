@@ -7,12 +7,12 @@ struct Node
     struct Node* next;
 };
 
-struct DoubleStack
+struct double_stack
 {
     struct Node* head;
 };
 
-double_stack* new_double_stack()
+double_stack* create_stack()
 {
     double_stack* stack = (double_stack*)malloc(sizeof(double_stack));
     stack->head = NULL;
