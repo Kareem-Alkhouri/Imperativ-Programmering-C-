@@ -14,7 +14,7 @@ struct double_stack
 
 double_stack* create_stack()
 {
-    double_stack* stack = (double_stack*)malloc(sizeof(double_stack));
+    double_stack* stack = malloc(sizeof(double_stack));
     stack->head = NULL;
     return stack;
 }
