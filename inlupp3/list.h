@@ -16,3 +16,5 @@ int push_front(int_list *list, int data);
 void printNode(Node *node);
 
 int add_after(int_list *list, int data);
+
+void print_list(int_list *list);
