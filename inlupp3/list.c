@@ -50,7 +50,7 @@ void print_list(int_list *list)
     Node *node = list->head;
     while (node != NULL)
     {
-        printf("%d", node->data);
+        printf("%d ", node->data);
         node = node->next;
     }
     printf("\n");
