@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct node {
+typedef struct Node {
   int data;
-  struct node *next;
+  struct Node *next;
 } Node;
 
 typedef struct list {
