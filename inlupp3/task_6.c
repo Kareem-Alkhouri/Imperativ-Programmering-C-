@@ -39,8 +39,8 @@ InputToken processInput(const char *input) {
 }
 
 int main() {
-    double_stack_struct* stack = create_stack();                                                                                                                        
-
+    double_stack* stack = create_stack();
+                                                                                                                        
     char input[MAX_INPUT_SIZE];
 
     while (scanf("%s", input) >= 1) {
