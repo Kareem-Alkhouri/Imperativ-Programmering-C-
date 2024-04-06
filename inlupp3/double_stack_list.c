@@ -19,14 +19,14 @@ double_stack* create_stack()
     return stack;
 }
 
-int is_stack_empty(double_stack* stack)
+int is_empty(double_stack* stack)
 {
     return stack->head == NULL;
 }
 
-double pop_double_stack(double_stack* stack, double* result)
+double pop(double_stack* stack, double* result)
 {
-    if (is_stack_empty(stack)) 
+    if (is_empty(stack)) 
     {
         return -1.0; // (empty stack)
     }
@@ -38,7 +38,7 @@ double pop_double_stack(double_stack* stack, double* result)
     return 1.0; 
 }
 
-double push_double_stack(double_stack* stack, double value)
+double push(double_stack* stack, double value)
 {
     struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
     if (new_node == NULL) 
