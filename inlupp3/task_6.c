@@ -70,8 +70,8 @@ int main()
                 printf("Too little input\n");
             } else 
             {
-                double operator_2 = pop(stack, &operator_2);
                 double operator_1 = pop(stack, &operator_1);
+                double operator_2 = pop(stack, &operator_2);
                 double result = 0.0000000000;
                 switch (*input) 
                 {
