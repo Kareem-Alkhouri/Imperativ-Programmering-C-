@@ -8,7 +8,7 @@ struct double_stack_struct
 {
     double val[MAX_INPUT_SIZE];
     int head;
-}double_stack;
+}
 
 double_stack* create_stack()
 {
