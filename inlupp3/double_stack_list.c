@@ -19,7 +19,7 @@ double_stack* create_stack()
     return stack;
 }
 
-int is_empty(double_stack* stack)
+double is_empty(double_stack* stack)
 {
     return stack->head == NULL;
 }
