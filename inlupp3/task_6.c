@@ -47,7 +47,7 @@ int main() {
         InputToken token = processInput(input);
 
         if (token.type == OPERAND) {
-            pushValue(stack, token.value);
+            push(stack, token.value);
         } else if (token.type == OPERATOR) {
             if (stack->size < 2) {
                 printf("Error: Not enough operands\n");
@@ -76,7 +76,7 @@ int main() {
                         break;
                 }
 
-                pushValue(stack, result);
+                push(stack, result);
                 printf("= %.10f\n", result);
             }
         } else {
